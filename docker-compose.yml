@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  ai-web-reader:
+    build: .
+    container_name: ai-web-reader
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data  # 用于存储持久化数据
+      - ./temp:/tmp/ai_web_reader  # 用于存储临时文件
+    environment:
+      - PYTHONUNBUFFERED=1
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      # 配置OpenAI API Key（可选）
+      # - OPENAI_API_KEY=your_api_key
+    restart: unless-stopped
+    networks:
+      - ai-web-reader-network
+
+networks:
+  ai-web-reader-network:
+    driver: bridge

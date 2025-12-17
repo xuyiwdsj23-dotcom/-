@@ -1,0 +1,16 @@
+streamlit
+requests
+beautifulsoup4
+selenium
+webdriver-manager
+yt-dlp
+opencv-python
+whisper
+pytesseract
+transformers
+python-dotenv
+openai
+pillow
+numpy
+cx-Freeze
+pyinstaller
